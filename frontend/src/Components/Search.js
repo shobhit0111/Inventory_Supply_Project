@@ -14,6 +14,7 @@ const Search = () => {
   const search = async () => {
     setError("");
     setSearched(true);
+    console.log("Search clicked");
 
     if (!q && !category && !minPrice && !maxPrice) {
       alert("Please enter at least one filter");
@@ -27,15 +28,16 @@ const Search = () => {
     }
 
     try {
+      console.log("Calling API...");
       const res = await axios.get("https://inventory-supply-project.onrender.com/search", {
         params: { q, category, minPrice, maxPrice },
       });
-
       if (res.data.length === 0) {
         alert("No matching results found");
       }
 
       setResults(res.data);
+      console.log("Response:", res.data);
     } catch (err) {
       console.error(err);
       setError("Something went wrong");
