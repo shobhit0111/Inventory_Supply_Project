@@ -27,7 +27,7 @@ const Search = () => {
     }
 
     try {
-      const res = await axios.get("http://localhost:5000/search", {
+      const res = await axios.get("https://inventory-supply-project.onrender.com/search", {
         params: { q, category, minPrice, maxPrice },
       });
 
