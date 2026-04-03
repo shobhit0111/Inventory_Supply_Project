@@ -1,6 +1,62 @@
 # Inventory_Supply_Project
 
 
+# 📦Inventory_Supply_Project – Frontend
+
+## 🔍 Search Logic Explanation
+
+The search functionality is implemented using dynamic query filtering in the backend.
+
+* The API (`GET /search`) accepts optional query parameters:
+
+  * `q` → product name (partial match, case-insensitive)
+  * `category` → exact match
+  * `minPrice` and `maxPrice` → price range filtering
+
+* A filter object is built dynamically based on provided inputs.
+
+* For product search, MongoDB `$regex` is used with case-insensitive option:
+
+  ```js
+  product_name: { $regex: q, $options: "i" }
+  ```
+
+* Price filtering is handled using:
+
+  ```js
+  price: { $gte: minPrice, $lte: maxPrice }
+  ```
+
+* Multiple filters can be combined in a single query.
+
+* If no filters are provided, all inventory records are returned.
+
+---
+
+## ⚡ Performance Improvement (For Large Datasets)
+
+To improve performance for large datasets, indexing can be applied.
+
+### Suggested Optimization:
+
+Create an index on frequently queried fields:
+
+```js
+db.inventory.createIndex({ product_name: "text", price: 1 })
+```
+
+### Benefits:
+
+* Faster text search on product names
+* Efficient filtering on price range
+* Reduced query execution time
+
+Additionally, indexing `supplier_id` can improve aggregation and grouping queries.
+
+---
+
+
+
 # 📦Inventory_Supply_Project – Backend
 
 ## 🗄️ Database Schema
@@ -134,3 +190,5 @@ db.inventory.createIndex({ supplier_id: 1 })
 * Applied indexing strategies to optimize search and aggregation queries
 
 ---
+
+

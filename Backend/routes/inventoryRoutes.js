@@ -55,34 +55,46 @@ router.post("/bulk", async (req, res) => {
   }
 });
 
-// Get Inventory
 router.get("/", async (req, res) => {
   const data = await Inventory.find().populate("supplier_id");
   res.json(data);
 });
 
-// Grouped Query
+
 router.get("/grouped", async (req, res) => {
   try {
-    const result = await Inventory.aggregate([
+    const data = await Inventory.aggregate([
       {
         $group: {
           _id: "$supplier_id",
+
           totalValue: {
             $sum: { $multiply: ["$quantity", "$price"] }
           },
+
           items: { $push: "$$ROOT" }
         }
       },
       {
-        $sort: { totalValue: -1 }
+        $lookup: {
+          from: "suppliers", //collection name in MongoDB
+          localField: "_id",
+          foreignField: "_id",
+          as: "supplier"
+        }
+      },
+      {
+        $unwind: "$supplier"
+      },
+      {
+        $sort: { totalValue: -1 } //highest value first
       }
     ]);
 
-    res.json(result);
+    res.json(data);
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: "Aggregation failed" });
   }
 });
-
 module.exports = router;

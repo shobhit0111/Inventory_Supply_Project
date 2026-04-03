@@ -9,13 +9,13 @@ router.post("/", async (req, res) => {
   res.json(supplier);
 });
 
-// Get All Suppliers ✅
+// Get All Suppliers 
 router.get("/", async (req, res) => {
   const data = await Supplier.find();
   res.json(data);
 });
 
-// Bulk Insert ✅
+// Bulk Insert 
 router.post("/bulk", async (req, res) => {
   try {
     const suppliers = await Supplier.insertMany(req.body);

@@ -7,7 +7,7 @@ require("dotenv").config();
 connectDB();
 
 app.get("/", (req, res) => {
-  res.send("API Working ✅");
+  res.send("API Working");
 });
 
 app.use(cors());
